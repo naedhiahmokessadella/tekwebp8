@@ -1,20 +1,20 @@
-import { useState } from "react";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 
 function App() {
-  const [page, setPage] = useState("home");
-
+  
   return (
-    <>
-      <Navbar setPage={setPage} />
-
-      {page === "home" && <Home />}
-      {page === "projects" && <Projects />}
-      {page === "contact" && <Contact />}
-    </>
+    <HashRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </HashRouter>
   );
 }
 
